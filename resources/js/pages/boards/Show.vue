@@ -115,8 +115,8 @@ function moveCard(payload: {
 <template>
     <Head :title="board.name" />
 
-    <div class="flex h-full min-h-0 flex-1 flex-col gap-4 p-4">
-        <div class="flex flex-wrap items-end justify-between gap-3">
+    <div class="flex flex-col gap-4 p-4">
+        <div class="flex shrink-0 flex-wrap items-end justify-between gap-3">
             <div>
                 <p class="text-xs text-muted-foreground">Board</p>
                 <h1 class="text-2xl font-semibold tracking-tight text-foreground">
@@ -131,7 +131,9 @@ function moveCard(payload: {
             </div>
         </div>
 
-        <div class="flex min-h-0 flex-1 gap-3 overflow-x-auto pb-2">
+        <div
+            class="flex items-start gap-3 overflow-x-auto pb-2"
+        >
             <BoardColumn
                 v-for="column in board.columns"
                 :key="column.id"
@@ -142,7 +144,7 @@ function moveCard(payload: {
                 @move="moveCard"
             />
 
-            <div class="w-72 shrink-0">
+            <div class="w-72 shrink-0 self-start">
                 <Button
                     v-if="!showColumnComposer"
                     type="button"

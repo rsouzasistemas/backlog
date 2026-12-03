@@ -126,10 +126,10 @@ async function deleteColumn(): Promise<void> {
 
 <template>
     <section
-        class="flex w-72 shrink-0 flex-col rounded-xl border border-border/70 bg-muted/30"
+        class="flex h-fit max-h-[calc(100svh-11rem)] w-72 shrink-0 flex-col self-start overflow-hidden rounded-xl border border-border/70 bg-muted/30"
     >
         <header
-            class="flex items-center justify-between gap-2 border-b border-border/60 px-3 py-2.5"
+            class="flex shrink-0 items-center justify-between gap-2 border-b border-border/60 px-3 py-2.5"
         >
             <h2 class="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
                 {{ column.name }}
@@ -172,7 +172,7 @@ async function deleteColumn(): Promise<void> {
 
         <div
             ref="listEl"
-            class="flex min-h-24 flex-1 flex-col gap-2 p-2"
+            class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overflow-x-hidden overscroll-contain p-2"
             :data-column-id="column.id"
         >
             <div
@@ -187,7 +187,7 @@ async function deleteColumn(): Promise<void> {
             </div>
         </div>
 
-        <div class="border-t border-border/60 p-2">
+        <div class="shrink-0 border-t border-border/60 p-2">
             <Button
                 v-if="!showComposer"
                 type="button"

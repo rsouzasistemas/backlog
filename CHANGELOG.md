@@ -12,6 +12,13 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Link entre cards (buscar por título, no estilo Notas do Mac)
 - Pesquisa/filtro dinâmico no quadro (esconder cards que não batem com o texto digitado)
 
+## [0.0.3] - 2026-12-03
+
+### Fixed
+
+- Altura das colunas agora acompanha o conteúdo (não ficam esticadas quando vazias)
+- Scroll interno na lista de cards ao atingir a altura máxima do quadro
+
 ## [0.0.2] - 2026-12-03
 
 ### Added
@@ -41,6 +48,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Seeder de exemplo (`BoardSeeder`)
 - Testes Pest do fluxo de boards e cards
 
-[Unreleased]: https://github.com/rsouzasistemas/backlog/compare/v0.0.2...HEAD
+[Unreleased]: https://github.com/rsouzasistemas/backlog/compare/v0.0.3...HEAD
+[0.0.3]: https://github.com/rsouzasistemas/backlog/releases/tag/v0.0.3
 [0.0.2]: https://github.com/rsouzasistemas/backlog/releases/tag/v0.0.2
 [0.0.1]: https://github.com/rsouzasistemas/backlog/releases/tag/v0.0.1

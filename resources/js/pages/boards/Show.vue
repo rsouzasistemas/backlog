@@ -6,11 +6,17 @@ import CardController from '@/actions/App/Http/Controllers/CardController';
 import ColumnController from '@/actions/App/Http/Controllers/ColumnController';
 import BoardColumn from '@/components/board/BoardColumn.vue';
 import CardDrawer from '@/components/board/CardDrawer.vue';
+import ColumnDrawer from '@/components/board/ColumnDrawer.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { index as boardsIndex, show as showBoard } from '@/routes/boards';
-import type { BoardCard, BoardDetail, SelectedCard } from '@/types/board';
+import type {
+    BoardCard,
+    BoardColumn as BoardColumnType,
+    BoardDetail,
+    SelectedCard,
+} from '@/types/board';
 
 const props = defineProps<{
     board: BoardDetail;
@@ -34,6 +40,8 @@ defineOptions({
 
 const drawerOpen = ref(Boolean(props.selectedCard));
 const showColumnComposer = ref(false);
+const editingColumn = ref<BoardColumnType | null>(null);
+const columnDrawerOpen = ref(false);
 
 watch(
     () => props.selectedCard,
@@ -69,6 +77,19 @@ function onDrawerOpenChange(open: boolean): void {
                 only: ['board', 'selectedCard'],
             },
         );
+    }
+}
+
+function openColumnEditor(column: BoardColumnType): void {
+    editingColumn.value = column;
+    columnDrawerOpen.value = true;
+}
+
+function onColumnDrawerOpenChange(open: boolean): void {
+    columnDrawerOpen.value = open;
+
+    if (!open) {
+        editingColumn.value = null;
     }
 }
 
@@ -110,14 +131,14 @@ function moveCard(payload: {
             </div>
         </div>
 
-        <div
-            class="flex min-h-0 flex-1 gap-3 overflow-x-auto pb-2"
-        >
+        <div class="flex min-h-0 flex-1 gap-3 overflow-x-auto pb-2">
             <BoardColumn
                 v-for="column in board.columns"
                 :key="column.id"
                 :column="column"
+                :columns="board.columns"
                 @select="openCard"
+                @edit="openColumnEditor"
                 @move="moveCard"
             />
 
@@ -173,5 +194,11 @@ function moveCard(payload: {
         :card="selectedCard ?? null"
         :open="drawerOpen"
         @update:open="onDrawerOpenChange"
+    />
+
+    <ColumnDrawer
+        :column="editingColumn"
+        :open="columnDrawerOpen"
+        @update:open="onColumnDrawerOpenChange"
     />
 </template>

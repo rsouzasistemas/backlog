@@ -1,21 +1,32 @@
 <script setup lang="ts">
-import { Form } from '@inertiajs/vue3';
-import { Plus } from '@lucide/vue';
+import { Form, router } from '@inertiajs/vue3';
+import { EllipsisVertical, Pencil, Plus, Trash2 } from '@lucide/vue';
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import Sortable from 'sortablejs';
 import CardController from '@/actions/App/Http/Controllers/CardController';
+import ColumnController from '@/actions/App/Http/Controllers/ColumnController';
 import BoardCard from '@/components/board/BoardCard.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
+import { confirmColumnDelete } from '@/lib/swal';
 import type { BoardCard as BoardCardType, BoardColumn } from '@/types/board';
 
 const props = defineProps<{
     column: BoardColumn;
+    columns: BoardColumn[];
 }>();
 
 const emit = defineEmits<{
     select: [card: BoardCardType];
+    edit: [column: BoardColumn];
     move: [
         payload: {
             cardId: number;
@@ -84,6 +95,33 @@ watch(
 onBeforeUnmount(() => {
     sortable?.destroy();
 });
+
+async function deleteColumn(): Promise<void> {
+    const targets = props.columns
+        .filter((column) => column.id !== props.column.id)
+        .sort((a, b) => a.position - b.position);
+
+    const result = await confirmColumnDelete({
+        columnName: props.column.name,
+        hasCards: props.column.cards.length > 0,
+        targetColumns: targets.map((column) => ({
+            id: column.id,
+            name: column.name,
+        })),
+        defaultTargetId: targets[0]?.id ?? null,
+    });
+
+    if (!result.confirmed) {
+        return;
+    }
+
+    router.delete(ColumnController.destroy.url(props.column), {
+        data: {
+            move_to_column_id: result.moveToColumnId,
+        },
+        preserveScroll: true,
+    });
+}
 </script>
 
 <template>
@@ -93,12 +131,43 @@ onBeforeUnmount(() => {
         <header
             class="flex items-center justify-between gap-2 border-b border-border/60 px-3 py-2.5"
         >
-            <h2 class="text-sm font-semibold text-foreground">
+            <h2 class="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
                 {{ column.name }}
             </h2>
-            <span class="text-xs text-muted-foreground">
-                {{ column.cards.length }}
-            </span>
+
+            <div class="flex shrink-0 items-center gap-1">
+                <span class="text-xs text-muted-foreground">
+                    {{ column.cards.length }}
+                </span>
+
+                <DropdownMenu>
+                    <DropdownMenuTrigger as-child>
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon-sm"
+                            class="size-7"
+                            aria-label="Opções da coluna"
+                        >
+                            <EllipsisVertical class="size-4" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                        <DropdownMenuItem @select="emit('edit', column)">
+                            <Pencil class="size-4" />
+                            Editar
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                            variant="destructive"
+                            @select="deleteColumn"
+                        >
+                            <Trash2 class="size-4" />
+                            Excluir
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </div>
         </header>
 
         <div

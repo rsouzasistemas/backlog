@@ -12,6 +12,21 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Link entre cards (buscar por título, no estilo Notas do Mac)
 - Pesquisa/filtro dinâmico no quadro (esconder cards que não batem com o texto digitado)
 
+## [0.0.2] - 2026-12-03
+
+### Added
+
+- Menu ⋮ nas colunas (editar / excluir)
+- Drawer para renomear coluna
+- Soft delete de colunas
+- Ao excluir coluna com cards, escolher coluna destino (padrão: primeira coluna ativa)
+- SweetAlert2 nas confirmações (coluna e card)
+- Tema claro/escuro aplicado aos modais do SweetAlert2
+
+### Changed
+
+- Confirmações nativas do browser (`confirm`) substituídas pelo SweetAlert2
+
 ## [0.0.1] - 2026-12-03
 
 ### Added
@@ -26,5 +41,6 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Seeder de exemplo (`BoardSeeder`)
 - Testes Pest do fluxo de boards e cards
 
-[Unreleased]: https://github.com/rsouzasistemas/backlog/compare/v0.0.1...HEAD
+[Unreleased]: https://github.com/rsouzasistemas/backlog/compare/v0.0.2...HEAD
+[0.0.2]: https://github.com/rsouzasistemas/backlog/releases/tag/v0.0.2
 [0.0.1]: https://github.com/rsouzasistemas/backlog/releases/tag/v0.0.1

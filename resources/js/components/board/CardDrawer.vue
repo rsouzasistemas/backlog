@@ -13,6 +13,7 @@ import {
     SheetHeader,
     SheetTitle,
 } from '@/components/ui/sheet';
+import { confirmAction } from '@/lib/swal';
 import type { SelectedCard } from '@/types/board';
 
 defineProps<{
@@ -24,8 +25,14 @@ const emit = defineEmits<{
     'update:open': [value: boolean];
 }>();
 
-function destroyCard(card: SelectedCard): void {
-    if (!confirm('Apagar este card permanentemente?')) {
+async function destroyCard(card: SelectedCard): Promise<void> {
+    const confirmed = await confirmAction({
+        title: 'Apagar card?',
+        text: `O card "${card.title}" será apagado.`,
+        confirmText: 'Apagar',
+    });
+
+    if (!confirmed) {
         return;
     }
 

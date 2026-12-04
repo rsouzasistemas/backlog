@@ -72,3 +72,36 @@ test('dashboard redirects to boards', function () {
         ->get(route('dashboard'))
         ->assertRedirect('/boards');
 });
+
+test('users can update their board name and description', function () {
+    $user = User::factory()->create();
+    $board = Board::factory()->for($user)->create([
+        'name' => 'Antigo',
+        'description' => 'Desc antiga',
+    ]);
+
+    $this->actingAs($user)
+        ->patch(route('boards.update', $board), [
+            'name' => 'Atualizado',
+            'description' => 'Nova descrição',
+        ])
+        ->assertRedirect();
+
+    expect($board->fresh())
+        ->name->toBe('Atualizado')
+        ->description->toBe('Nova descrição');
+
+    expect(Activity::query()->where('board_id', $board->id)->where('action', 'board.updated')->exists())->toBeTrue();
+});
+
+test('users cannot update another users board', function () {
+    $user = User::factory()->create();
+    $board = Board::factory()->create(['name' => 'Privado']);
+
+    $this->actingAs($user)
+        ->patch(route('boards.update', $board), [
+            'name' => 'Hack',
+            'description' => null,
+        ])
+        ->assertForbidden();
+});

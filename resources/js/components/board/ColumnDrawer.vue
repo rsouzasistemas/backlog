@@ -42,7 +42,7 @@ const emit = defineEmits<{
 
             <div
                 v-if="column"
-                class="mt-6 space-y-6 px-1"
+                class="space-y-6"
             >
                 <Form
                     v-bind="ColumnController.update.form(column)"

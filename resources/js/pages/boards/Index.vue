@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Form, Head, Link } from '@inertiajs/vue3';
-import { LayoutGrid, Plus } from '@lucide/vue';
+import { EllipsisVertical, LayoutGrid, Pencil, Plus } from '@lucide/vue';
 import { ref } from 'vue';
 import BoardController from '@/actions/App/Http/Controllers/BoardController';
+import BoardDrawer from '@/components/board/BoardDrawer.vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
@@ -15,6 +16,12 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { index as boardsIndex, show as showBoard } from '@/routes/boards';
@@ -36,6 +43,21 @@ defineProps<{
 }>();
 
 const createOpen = ref(false);
+const editingBoard = ref<BoardSummary | null>(null);
+const boardDrawerOpen = ref(false);
+
+function openBoardEditor(board: BoardSummary): void {
+    editingBoard.value = board;
+    boardDrawerOpen.value = true;
+}
+
+function onBoardDrawerOpenChange(open: boolean): void {
+    boardDrawerOpen.value = open;
+
+    if (!open) {
+        editingBoard.value = null;
+    }
+}
 </script>
 
 <template>
@@ -136,28 +158,63 @@ const createOpen = ref(false);
             v-else
             class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
         >
-            <Link
+            <div
                 v-for="board in boards"
                 :key="board.id"
-                :href="showBoard(board)"
-                class="group rounded-xl border border-border/70 bg-card p-5 transition-colors hover:border-border hover:bg-accent/30"
+                class="group relative rounded-xl border border-border/70 bg-card transition-colors hover:border-border hover:bg-accent/30"
             >
-                <h2
-                    class="text-lg font-semibold text-foreground group-hover:underline"
+                <Link
+                    :href="showBoard(board)"
+                    class="block p-5 pr-12"
                 >
-                    {{ board.name }}
-                </h2>
-                <p
-                    v-if="board.description"
-                    class="mt-1 line-clamp-2 text-sm text-muted-foreground"
-                >
-                    {{ board.description }}
-                </p>
-                <p class="mt-4 text-xs text-muted-foreground">
-                    {{ board.columns_count }} colunas · {{ board.cards_count }}
-                    cards
-                </p>
-            </Link>
+                    <h2
+                        class="text-lg font-semibold text-foreground group-hover:underline"
+                    >
+                        {{ board.name }}
+                    </h2>
+                    <p
+                        v-if="board.description"
+                        class="mt-1 line-clamp-2 text-sm text-muted-foreground"
+                    >
+                        {{ board.description }}
+                    </p>
+                    <p class="mt-4 text-xs text-muted-foreground">
+                        {{ board.columns_count }} colunas ·
+                        {{ board.cards_count }} cards
+                    </p>
+                </Link>
+
+                <div class="absolute top-3 right-3">
+                    <DropdownMenu>
+                        <DropdownMenuTrigger as-child>
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon-sm"
+                                class="size-7"
+                                aria-label="Opções do board"
+                                @click.stop
+                            >
+                                <EllipsisVertical class="size-4" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuItem
+                                @select="openBoardEditor(board)"
+                            >
+                                <Pencil class="size-4" />
+                                Editar
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </div>
+            </div>
         </div>
     </div>
+
+    <BoardDrawer
+        :board="editingBoard"
+        :open="boardDrawerOpen"
+        @update:open="onBoardDrawerOpenChange"
+    />
 </template>

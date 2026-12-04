@@ -12,6 +12,18 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Link entre cards (buscar por título, no estilo Notas do Mac)
 - Pesquisa/filtro dinâmico no quadro (esconder cards que não batem com o texto digitado)
 
+## [0.0.4] - 2026-12-04
+
+### Added
+
+- Menu ⋮ na seleção de boards (editar)
+- Drawer para alterar nome e descrição do board
+- Testes de atualização de board (próprio e de outro usuário)
+
+### Fixed
+
+- Padding interno dos drawers (Sheet) em board, card e coluna
+
 ## [0.0.3] - 2026-12-03
 
 ### Fixed
@@ -48,7 +60,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Seeder de exemplo (`BoardSeeder`)
 - Testes Pest do fluxo de boards e cards
 
-[Unreleased]: https://github.com/rsouzasistemas/backlog/compare/v0.0.3...HEAD
+[Unreleased]: https://github.com/rsouzasistemas/backlog/compare/v0.0.4...HEAD
+[0.0.4]: https://github.com/rsouzasistemas/backlog/releases/tag/v0.0.4
 [0.0.3]: https://github.com/rsouzasistemas/backlog/releases/tag/v0.0.3
 [0.0.2]: https://github.com/rsouzasistemas/backlog/releases/tag/v0.0.2
 [0.0.1]: https://github.com/rsouzasistemas/backlog/releases/tag/v0.0.1

@@ -60,7 +60,7 @@ async function destroyCard(card: SelectedCard): Promise<void> {
 
             <div
                 v-if="card"
-                class="mt-6 space-y-8 px-1"
+                class="space-y-8"
             >
                 <Form
                     v-bind="CardController.update.form(card)"
